@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: color-battle-v2
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 12 --timeout 30 app:app
+    healthCheckPath: /health
+    disk:
+      name: color-battle-v2-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: COLOR_DB
+        value: /var/data/color-v2.sqlite3
+      - key: COOKIE_SECURE
+        value: '1'
